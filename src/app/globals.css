@@ -2,25 +2,94 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #191919;
+  
+  /* DESIGN.md Color tokens */
+  --primary-blue: #0057FF;
+  --gold-accent: #FFEEAA;
+  --text-primary: #191919;
+  --text-secondary: #696969;
+  --deep-black: #000000;
+  --light-gray: #E8E8E8;
+  --off-white: #F9F9F9;
+  --light-blue: #E0EAFF;
+  --very-light-blue: #F5F8FF;
+  --error-red: #D00D00;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-sans: var(--font-acumin), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-didot), Georgia, serif;
+  --font-cursive: var(--font-brittany), cursive;
+  --font-vibes: var(--font-great-vibes), cursive;
+  
+  --color-primary-blue: var(--primary-blue);
+  --color-gold-accent: var(--gold-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-deep-black: var(--deep-black);
+  --color-light-gray: var(--light-gray);
+  --color-off-white: var(--off-white);
+  --color-light-blue: var(--light-blue);
+  --color-very-light-blue: var(--very-light-blue);
+  --color-error-red: var(--error-red);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Adjusts for sticky navbar */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5d8ff;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0057FF;
+}
+
+/* Golden text gradient utility */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #FFEEAA 0%, #E2C06A 50%, #FFEEAA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle overlay blend mode for portrait image on red background */
+.blend-portrait {
+  mix-blend-mode: luminosity;
+  opacity: 0.95;
+  transition: opacity 0.5s ease;
+}
+.blend-portrait:hover {
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+/* Custom responsive mask to blend portrait background seamlessly */
+.portrait-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+}
+
+@media (min-width: 1024px) {
+  .portrait-mask {
+    mask-image: linear-gradient(to right, transparent 0%, black 25%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%);
+  }
+}
+
