@@ -57,7 +57,7 @@ export default function MediaExperience() {
               onClick={() => setActiveTab(tab.id)}
               className={`relative px-5 py-2.5 text-[13px] font-bold uppercase tracking-wider rounded-full transition-all duration-300 cursor-pointer ${isActive
                   ? "bg-[#8B1C1C] text-white"
-                  : "bg-[#FFFDF9] border border-[#E8E8E8] text-[#696969] hover:text-[#191919] hover:bg-[#F9F9F9]"
+                  : "bg-white border border-[#E8E8E8] text-[#696969] hover:text-[#8B1C1C] hover:bg-[#FFF6F2]"
                 }`}
             >
               {tab.label}
@@ -92,10 +92,10 @@ export default function MediaExperience() {
 
               {/* Top Category Tag + Icon */}
               <div className="flex justify-between items-center mb-5">
-                <span className={`px-2.5 py-1 text-[9px] uppercase font-black tracking-wider rounded bg-gradient-to-r ${project.color} text-white`}>
+                <span className="px-2.5 py-1 text-[9px] uppercase font-black tracking-wider rounded bg-[#FFF6F2] text-[#8B1C1C] border border-[#8B1C1C]/20">
                   {project.category}
                 </span>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center bg-gray-50 border border-gray-100 text-gray-400 group-hover:bg-gradient-to-r group-hover:${project.color} group-hover:text-white group-hover:rotate-12 transition-all duration-300`}>
+                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-gray-50 border border-gray-100 text-gray-400 group-hover:bg-[#8B1C1C] group-hover:text-white group-hover:rotate-12 transition-all duration-300">
                   <i className={project.icon} />
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function MediaExperience() {
               </p>
 
               {/* Click to expand hover indicator */}
-              <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0057FF] group-hover:text-[#8B1C1C] uppercase tracking-wider transition-colors duration-300 mt-auto">
+              <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#8B1C1C] group-hover:underline uppercase tracking-wider transition-colors duration-300 mt-auto">
                 <span>Chi tiết case study</span>
                 <i className="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform duration-300" />
               </div>
@@ -150,15 +150,15 @@ export default function MediaExperience() {
               {/* Close Button overlay */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 hover:text-[#8B1C1C] hover:bg-gray-100 active:scale-95 transition-all duration-200 z-30 cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 hover:text-[#8B1C1C] hover:bg-[#FFF6F2] active:scale-95 transition-all duration-200 z-30 cursor-pointer"
                 aria-label="Close case study"
               >
                 <i className="fa-solid fa-xmark text-sm" />
               </button>
 
               {/* Modal Header details */}
-              <div className="p-6 sm:p-8 bg-[#FFFDF9] border-b border-[#E8E8E8] relative flex flex-col gap-2">
-                <span className={`self-start px-2.5 py-1 text-[9px] uppercase font-black tracking-wider rounded bg-gradient-to-r ${selectedProject.color} text-white`}>
+              <div className="p-6 sm:p-8 bg-[#FFF6F2] border-b border-[#E8E8E8] relative flex flex-col gap-2">
+                <span className="self-start px-2.5 py-1 text-[9px] uppercase font-black tracking-wider rounded bg-[#FFF6F2] text-[#8B1C1C] border border-[#8B1C1C]/20">
                   {selectedProject.category}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black text-[#191919] tracking-tight leading-snug font-sans max-w-[90%]">
@@ -168,8 +168,8 @@ export default function MediaExperience() {
                   <i className={`${selectedProject.icon} text-sm`} />
                   <span>Vai trò: {selectedProject.role}</span>
                 </div>
-                {/* Horizontal progress gradient line flourish (lively effect) */}
-                <div className={`absolute bottom-0 left-0 w-full h-[2.5px] bg-gradient-to-r ${selectedProject.color}`} />
+                {/* Horizontal progress line flourish (lively effect) */}
+                <div className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#8B1C1C]" />
               </div>
 
               {/* Modal scrollable details content with Staggered entries */}
@@ -182,7 +182,7 @@ export default function MediaExperience() {
                 {/* 1. Objective / Mục tiêu */}
                 <motion.div variants={modalItemVariants} className="flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-sm font-black text-[#191919] uppercase tracking-wider font-sans">
-                    <i className="fa-solid fa-bullseye text-[#0057FF]" />
+                    <i className="fa-solid fa-bullseye text-[#8B1C1C]" />
                     <span>Mục tiêu (Objective)</span>
                   </div>
                   <p className="text-[14px] font-medium text-[#696969] leading-relaxed pl-7">
@@ -193,7 +193,7 @@ export default function MediaExperience() {
                 {/* 2. My Contribution / Đóng góp */}
                 <motion.div variants={modalItemVariants} className="flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-sm font-black text-[#191919] uppercase tracking-wider font-sans">
-                    <i className="fa-solid fa-pen-clip text-[#9333EA]" />
+                    <i className="fa-solid fa-pen-clip text-[#8B1C1C]" />
                     <span>Công việc / Đóng góp (My Contribution)</span>
                   </div>
                   <p className="text-[14px] font-medium text-[#696969] leading-relaxed pl-7">
@@ -204,10 +204,10 @@ export default function MediaExperience() {
                 {/* 3. Outcome / Kết quả */}
                 <motion.div variants={modalItemVariants} className="flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-sm font-black text-[#191919] uppercase tracking-wider font-sans">
-                    <i className="fa-solid fa-square-poll-vertical text-[#059669]" />
+                    <i className="fa-solid fa-square-poll-vertical text-[#8B1C1C]" />
                     <span>Kết quả (Outcome)</span>
                   </div>
-                  <div className="ml-7 p-4 bg-[#FFFDF9] border-l-4 border-[#0057FF] rounded-r text-[14px] font-semibold text-[#191919] leading-relaxed">
+                  <div className="ml-7 p-4 bg-[#FFF6F2] border-l-4 border-[#8B1C1C] rounded-r text-[14px] font-semibold text-[#191919] leading-relaxed">
                     {selectedProject.outcome}
                   </div>
                 </motion.div>
@@ -215,7 +215,7 @@ export default function MediaExperience() {
                 {/* 4. Reflection / Chiêm nghiệm */}
                 <motion.div variants={modalItemVariants} className="flex flex-col gap-2 mb-2">
                   <div className="flex items-center gap-2 text-sm font-black text-[#191919] uppercase tracking-wider font-sans">
-                    <i className="fa-solid fa-lightbulb text-[#D97706]" />
+                    <i className="fa-solid fa-lightbulb text-[#FFEEAA] bg-[#191919] px-1 py-0.5 rounded-sm" />
                     <span>Chiêm nghiệm / Bài học (Reflection)</span>
                   </div>
                   <p className="text-[14px] font-medium text-[#696969] leading-relaxed pl-7 italic">

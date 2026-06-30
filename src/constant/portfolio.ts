@@ -110,23 +110,31 @@ export const EXTRA_PORTFOLIO_DATA = {
     {
       company: "Nitori Retail Vietnam",
       position: "Retail Staff & SNS Content Creator",
+      period: "2025 - 2026",
+      summary: "Tư vấn khách hàng, quản lý trưng bày và phối hợp sản xuất nội dung số trên các nền tảng mạng xã hội của Nitori.",
       responsibilities: [
         "Delivered high-quality customer service and product consultation in a retail environment.",
         "Maintained visual merchandising standards in accordance with the company's brand guidelines.",
-        "Collaborated with the SNS team to create engaging digital content.",
-        "Participated in planning, filming, and producing content for Nitori Vietnam's official social media platforms."
+        "Collaborated with the SNS (Social Networking Service) team to create engaging digital content.",
+        "Participated in planning, filming, and producing content for Nitori Vietnam's official social media platforms.",
+        "Supported internal communication campaigns and brand marketing activities.",
+        "Worked cross-functionally with different departments to enhance customer experience and brand engagement."
       ],
-      competencies: "Retail Operations • Social Media Content Creation • Brand Communication • Customer Service"
+      competencies: "Retail Operations • Social Media Content Creation • Brand Communication • Customer Service • Team Collaboration"
     },
     {
-      company: "University of Management and Technology (UMT)",
+      company: "Đại học UMT (University of Management and Technology)",
       position: "Communication & Admissions Collaborator",
+      period: "2024 - 2026",
+      summary: "Sáng tạo nội dung, hỗ trợ vận hành các chiến dịch tuyển sinh, chụp ảnh/quay phim và tổ chức sự kiện trường (Campus Tour).",
       responsibilities: [
         "Supported communication and student recruitment campaigns across multiple platforms.",
         "Created digital content for social media and promotional channels.",
-        "Assisted in organizing university events, admission programs, and campus tours."
+        "Assisted in organizing university events, admission programs, and campus tours.",
+        "Produced visual content, including photography and videography, for marketing activities.",
+        "Collaborated with the Marketing & Admissions Office to strengthen the university's brand presence."
       ],
-      competencies: "Marketing Communication • Content Writing • Social Media Management • Event Communication"
+      competencies: "Marketing Communication • Content Writing • Social Media Management • Event Communication • Public Relations"
     }
   ]
 };
@@ -560,3 +568,21 @@ export const ACHIEVEMENTS_DATA = {
     { title: "Học bổng Master Mindset (100%)", icon: "fa-solid fa-brain", featured: false, accent: "#0EA5E9" },
   ],
 };
+
+export const NITORI_RESPONSIBILITIES = [
+  {
+    title: "Retail Operations & Service",
+    desc: "Tư vấn sản phẩm và duy trì tiêu chuẩn trưng bày hàng hóa (Visual Merchandising) nghiêm ngặt theo bộ quy chuẩn thương hiệu.",
+    highlight: "Visual Merchandising"
+  },
+  {
+    title: "SNS & Content Creation",
+    desc: "Phối hợp lên kế hoạch, quay dựng và sản xuất nội dung số cho các nền tảng mạng xã hội chính thức của Nitori Việt Nam.",
+    highlight: "mạng xã hội chính thức của Nitori Việt Nam"
+  },
+  {
+    title: "Cross-functional Collaboration",
+    desc: "Kết nối liên phòng ban để triển khai chiến dịch truyền thông nội bộ và tối ưu hóa trải nghiệm khách hàng tại điểm bán.",
+    highlight: "trải nghiệm khách hàng"
+  }
+];

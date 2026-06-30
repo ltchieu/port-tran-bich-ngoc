@@ -22,7 +22,7 @@ export default function LeadershipExperience() {
 
   // Vector graphics for categories, animated on card hover
   const renderCategoryGraphic = (category: string, colorClass: string) => {
-    const defaultColor = colorClass.includes("blue") ? "#0057FF" : colorClass.includes("purple") ? "#9333EA" : colorClass.includes("emerald") ? "#059669" : colorClass.includes("rose") ? "#E11D48" : "#EA580C";
+    const defaultColor = "#8B1C1C";
 
     if (category === "ambassador") {
       return (
@@ -147,7 +147,7 @@ export default function LeadershipExperience() {
               onClick={() => setActiveTab(tab.id)}
               className={`relative px-5 py-2 text-[13px] font-bold uppercase tracking-wider rounded-full transition-all duration-300 cursor-pointer ${isActive
                   ? "bg-[#8B1C1C] text-white"
-                  : "bg-[#FFFDF9] border border-[#E8E8E8] text-[#696969] hover:text-[#191919] hover:bg-[#F9F9F9]"
+                  : "bg-white border border-[#E8E8E8] text-[#696969] hover:text-[#8B1C1C] hover:bg-[#FFF6F2]"
                 }`}
             >
               {tab.label}
@@ -174,15 +174,15 @@ export default function LeadershipExperience() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.4 }}
-              className="bg-white border border-[#E8E8E8] rounded-xl flex flex-col justify-between overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group"
+              className="bg-white border border-[#E8E8E8] rounded-xl flex flex-col justify-between overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 hover:border-[#8B1C1C]/30 transition-all duration-300 group"
             >
               <div>
                 {/* 1. Category Tag Indicator (Pill-badge) */}
                 <div className="p-5 pb-0 flex justify-between items-center">
-                  <span className={`px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded bg-gradient-to-r ${activity.color} text-white`}>
+                  <span className="px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded bg-[#FFF6F2] text-[#8B1C1C] border border-[#8B1C1C]/20">
                     {activity.category}
                   </span>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center bg-gray-50 border border-gray-100 text-gray-400 group-hover:bg-gradient-to-r group-hover:${activity.color} group-hover:text-white transition-all duration-300`}>
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center bg-gray-50 border border-gray-100 text-gray-400 group-hover:bg-[#8B1C1C] group-hover:text-white transition-all duration-300">
                     <i className={activity.icon} />
                   </div>
                 </div>
@@ -199,8 +199,8 @@ export default function LeadershipExperience() {
 
                 {/* 3. Outcome / Kết quả box */}
                 <div className="px-6 pt-4 pb-2">
-                  <div className="bg-[#FFFDF9] border-l-2 border-[#FFEEAA] rounded-r p-4 text-[13.5px] leading-relaxed text-[#696969] font-medium font-sans relative">
-                    <span className="absolute top-2 right-2 text-[#E2C06A] opacity-35 text-xs">
+                  <div className="bg-[#FFF6F2] border-l-2 border-[#8B1C1C] rounded-r p-4 text-[13.5px] leading-relaxed text-[#696969] font-medium font-sans relative">
+                    <span className="absolute top-2 right-2 text-[#8B1C1C]/20 text-xs">
                       <i className="fa-solid fa-quote-right" />
                     </span>
                     <span className="font-bold text-[#191919] block mb-1 text-xs uppercase tracking-wider text-[#8B1C1C]/90">
