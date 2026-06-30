@@ -19,14 +19,20 @@ export default function Timeline() {
       </div>
 
       {/* Timeline Content Axis Wrapper */}
-      <div className="relative w-full overflow-hidden">
+      <motion.div
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.05 }}
+        className="relative w-full overflow-hidden"
+      >
         
         {/* Animated Central Vertical Axis Line */}
         <motion.div
           className="absolute top-0 bottom-0 left-[23px] lg:left-1/2 w-0.5 bg-[#8B1C1C] origin-top"
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
+          variants={{
+            initial: { scaleY: 0 },
+            animate: { scaleY: 1 }
+          }}
           transition={{ duration: 1.5, ease: "easeInOut" }}
         />
 
@@ -100,7 +106,7 @@ export default function Timeline() {
           })}
         </div>
 
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -33,13 +33,13 @@ export default function About() {
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-          
+
           {/* LEFT COLUMN: ABOUT ME info + details */}
           <div className="lg:col-span-7 flex flex-col gap-10">
-            
+
             {/* Header + Bio Paragraph layout (like image) */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start relative">
-              
+
               {/* Title column: Stacked ABOUT ME */}
               <div className="md:col-span-3 lg:col-span-4 flex flex-col">
                 <h2 className="text-4xl md:text-5xl font-black text-[#8B1C1C] leading-none tracking-tight">
@@ -111,7 +111,7 @@ export default function About() {
 
             {/* Languages, Education, and Awards section */}
             <div className="flex flex-col gap-8 pl-0 md:pl-[33%] lg:pl-[33%]">
-              
+
               {/* Languages */}
               <div className="flex flex-col gap-2">
                 <h3 className="text-xl font-bold text-[#8B1C1C] flex items-center gap-2">
@@ -175,7 +175,7 @@ export default function About() {
 
             {/* Bottom skills & tools layout */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mt-4">
-              
+
               {/* Professional Skills column */}
               <div className="md:col-span-7 flex flex-col gap-4">
                 <h3 className="text-xl font-bold text-[#8B1C1C]">
@@ -199,7 +199,7 @@ export default function About() {
                   Công cụ:
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
-                  
+
                   {/* Canva */}
                   <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
                     <span className="font-cursive text-[#00C4CC] text-2xl font-normal group-hover:scale-110 transition-transform duration-300 select-none">
@@ -255,7 +255,7 @@ export default function About() {
 
           {/* RIGHT COLUMN: Red star shape backdrop + Overlapping Portrait image */}
           <div className="lg:col-span-5 relative flex items-center justify-center min-h-[400px] sm:min-h-[500px] lg:h-[600px] mt-6 lg:mt-0 select-none">
-            
+
             {/* 1. Large tilted background star */}
             <div className="absolute inset-0 w-full h-full flex items-center justify-center">
               <svg
@@ -304,14 +304,14 @@ export default function About() {
         {/* Separator / Divider for Timeline */}
         <div className="w-full h-px bg-[#E8E8E8] my-16 sm:my-20" />
 
-        {/* Timeline Component */}
-        <Timeline />
+        {/* Standalone Key Highlights Component */}
+        <KeyHighlights />
 
         {/* Separator / Divider for Highlights */}
         <div className="w-full h-px bg-[#E8E8E8] my-16 sm:my-20" />
 
-        {/* Standalone Key Highlights Component */}
-        <KeyHighlights />
+        {/* Timeline Component */}
+        <Timeline />
 
       </div>
     </section>
