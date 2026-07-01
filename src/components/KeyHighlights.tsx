@@ -1,13 +1,43 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { KEY_HIGHLIGHTS_DATA } from "@/constant/portfolio";
 
 export default function KeyHighlights() {
+  const containerVariants = {
+    initial: {},
+    animate: {
+      transition: {
+        staggerChildren: 0.08
+      }
+    }
+  };
+
+  const cardVariants = {
+    initial: { opacity: 0, y: 30, scale: 0.95 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        type: "spring" as const,
+        stiffness: 80,
+        damping: 15
+      }
+    }
+  };
+
   return (
     <>
       {/* KEY HIGHLIGHTS section */}
-      <div className="flex flex-col mb-12">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col mb-12"
+      >
         <h3 className="text-3xl font-black text-[#191919] uppercase tracking-tight font-sans">
           KEY HIGHLIGHTS
         </h3>
@@ -15,13 +45,20 @@ export default function KeyHighlights() {
         <p className="text-[15px] font-medium text-[#696969] mt-4 max-w-2xl leading-relaxed">
           Những con số ấn tượng phản chiếu hành trình hoạt động năng nổ, tinh thần dấn thân và nỗ lực cống hiến không ngừng nghỉ trong suốt chặng đường học tập và phát triển bản thân.
         </p>
-      </div>
+      </motion.div>
 
       {/* Highlights Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <motion.div
+        variants={containerVariants}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, margin: "-80px" }}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+      >
         {KEY_HIGHLIGHTS_DATA.map((item, index) => (
-          <div
+          <motion.div
             key={index}
+            variants={cardVariants}
             className="bg-[#F9F9F9] border border-[#E8E8E8] rounded-lg p-6 sm:p-8 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-[#0057FF] transition-all duration-300 group"
           >
             {/* Icon Container */}
@@ -43,9 +80,9 @@ export default function KeyHighlights() {
             <p className="text-[14px] font-medium text-[#696969] mt-2 leading-relaxed font-sans">
               {item.description}
             </p>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import Timeline from "./Timeline";
 import KeyHighlights from "./KeyHighlights";
 import { SKILLS_DATA } from "@/constant/portfolio";
@@ -38,19 +39,41 @@ export default function About() {
           <div className="lg:col-span-7 flex flex-col gap-10">
 
             {/* Header + Bio Paragraph layout (like image) */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start relative">
-
+            <motion.div
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={{
+                initial: {},
+                animate: {
+                  transition: {
+                    staggerChildren: 0.1
+                  }
+                }
+              }}
+              className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start relative"
+            >
               {/* Title column: Stacked ABOUT ME */}
-              <div className="md:col-span-3 lg:col-span-4 flex flex-col">
+              <motion.div
+                variants={{
+                  initial: { opacity: 0, x: -30 },
+                  animate: { opacity: 1, x: 0, transition: { duration: 0.6 } }
+                }}
+                className="md:col-span-3 lg:col-span-4 flex flex-col"
+              >
                 <h2 className="text-4xl md:text-5xl font-black text-[#8B1C1C] leading-none tracking-tight">
                   ABOUT
                   <br />
                   ME
                 </h2>
-              </div>
+              </motion.div>
 
               {/* Bio paragraph column: Chamfered text box */}
-              <div
+              <motion.div
+                variants={{
+                  initial: { opacity: 0, y: 30 },
+                  animate: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
+                }}
                 ref={containerRef}
                 className="md:col-span-9 lg:col-span-8 relative p-6 sm:p-8 bg-[#FFFDF9] rounded-b-md rounded-l-md"
                 style={{
@@ -106,8 +129,8 @@ export default function About() {
                     Mục tiêu của mình là trở thành một <span className="font-bold text-[#8B1C1C]">Communication & PR Professional</span>, đồng thời tiếp tục theo đuổi con đường giảng dạy và sáng tạo nội dung trong tương lai.
                   </p>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Languages, Education, and Awards section */}
             <div className="flex flex-col gap-8 pl-0 md:pl-[33%] lg:pl-[33%]">
@@ -174,41 +197,77 @@ export default function About() {
             </div>
 
             {/* Bottom skills & tools layout */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mt-4">
-
+            <motion.div
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={{
+                initial: {},
+                animate: {
+                  transition: {
+                    staggerChildren: 0.1
+                  }
+                }
+              }}
+              className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mt-4"
+            >
               {/* Professional Skills column */}
-              <div className="md:col-span-7 flex flex-col gap-4">
+              <motion.div
+                variants={{
+                  initial: { opacity: 0, y: 30 },
+                  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+                }}
+                className="md:col-span-7 flex flex-col gap-4"
+              >
                 <h3 className="text-xl font-bold text-[#8B1C1C]">
                   Kỹ năng chuyên môn
                 </h3>
                 <div className="flex flex-wrap gap-2.5">
-                  {SKILLS_DATA.map((skill, index) => (
-                    <span
-                      key={index}
+                  {SKILLS_DATA.map((skill, idx) => (
+                    <motion.span
+                      key={idx}
+                      variants={{
+                        initial: { opacity: 0, scale: 0.8 },
+                        animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 100, delay: idx * 0.03 } }
+                      }}
                       className="px-4 py-2 bg-[#FFF6F2] border border-[#8B1C1C]/40 text-[#8B1C1C] font-semibold text-[13px] rounded-md transition-all hover:bg-[#8B1C1C] hover:text-white hover:border-[#8B1C1C] cursor-default duration-300"
                     >
                       {skill}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
 
               {/* Tools column */}
-              <div className="md:col-span-5 flex flex-col gap-4">
+              <motion.div
+                variants={{
+                  initial: { opacity: 0, y: 30 },
+                  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+                }}
+                className="md:col-span-5 flex flex-col gap-4"
+              >
                 <h3 className="text-xl font-bold text-[#8B1C1C]">
                   Công cụ:
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
 
                   {/* Canva */}
-                  <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group cursor-default"
+                  >
                     <span className="font-cursive text-[#00C4CC] text-2xl font-normal group-hover:scale-110 transition-transform duration-300 select-none">
                       Canva
                     </span>
-                  </div>
+                  </motion.div>
 
                   {/* CapCut */}
-                  <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group cursor-default"
+                  >
                     <svg
                       viewBox="0 0 100 100"
                       className="w-8 h-8 text-black fill-current group-hover:scale-110 transition-transform duration-300"
@@ -216,55 +275,90 @@ export default function About() {
                       <path d="M25 22h14l26 28-26 28H25l26-28z" />
                       <path d="M75 22H61L35 50l26 28h14L49 50z" />
                     </svg>
-                  </div>
+                  </motion.div>
 
                   {/* Photoshop */}
-                  <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group cursor-default"
+                  >
                     <div className="w-8 h-8 bg-[#001E36] border border-[#00C8FF] rounded flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <span className="text-[#00C8FF] font-sans font-bold text-sm tracking-tighter select-none">
                         Ps
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* Meta */}
-                  <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group cursor-default"
+                  >
                     <i className="fa-brands fa-meta text-[#0064E0] text-2xl group-hover:scale-110 transition-transform duration-300" />
-                  </div>
+                  </motion.div>
 
                   {/* ChatGPT */}
-                  <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group cursor-default"
+                  >
                     <i className="fa-brands fa-openai text-[#10a37f] text-2xl group-hover:scale-110 transition-transform duration-300" />
-                  </div>
+                  </motion.div>
 
                   {/* Premiere */}
-                  <div className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="h-14 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] transition-all duration-300 group cursor-default"
+                  >
                     <div className="w-8 h-8 bg-[#1E002C] border border-[#EA77FF] rounded flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <span className="text-[#EA77FF] font-sans font-bold text-sm tracking-tighter select-none">
                         Pr
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
 
                 </div>
-              </div>
+              </motion.div>
 
-            </div>
+            </motion.div>
 
           </div>
 
           {/* RIGHT COLUMN: Red star shape backdrop + Overlapping Portrait image */}
-          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[400px] sm:min-h-[500px] lg:h-[600px] mt-6 lg:mt-0 select-none">
+          <motion.div
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={{
+              initial: {},
+              animate: {
+                transition: {
+                  staggerChildren: 0.15
+                }
+              }
+            }}
+            className="lg:col-span-5 relative flex items-center justify-center min-h-[400px] sm:min-h-[500px] lg:h-[600px] mt-6 lg:mt-0 select-none"
+          >
 
             {/* 1. Large tilted background star */}
-            <div className="absolute inset-0 w-full h-full flex items-center justify-center">
+            <motion.div
+              variants={{
+                initial: { opacity: 0, scale: 0.7, rotate: -25 },
+                animate: { opacity: 0.95, scale: 1.1, rotate: -12, transition: { type: "spring", stiffness: 80 } }
+              }}
+              className="absolute inset-0 w-full h-full flex items-center justify-center"
+            >
               <svg
                 viewBox="0 0 100 100"
-                className="w-[85%] h-[85%] text-[#8B1C1C] fill-current opacity-95 transform -rotate-12 scale-110 transition-all duration-500 hover:rotate-[-6deg]"
+                className="w-[85%] h-[85%] text-[#8B1C1C] fill-current opacity-95 transition-all duration-500 hover:rotate-[-6deg]"
               >
                 <path d="M50 0 L63 38 L100 38 L70 60 L83 100 L50 75 L17 100 L30 60 L0 38 L37 38 Z" />
               </svg>
-            </div>
+            </motion.div>
 
             {/* 2. Floating sparkles (4-point stars) */}
             {/* Sparkle Left */}
@@ -286,7 +380,13 @@ export default function About() {
             </svg>
 
             {/* 3. Portrait image in the foreground */}
-            <div className="relative w-[75%] sm:w-[65%] lg:w-[95%] h-[85%] sm:h-[90%] lg:h-[100%] z-20 flex items-end">
+            <motion.div
+              variants={{
+                initial: { opacity: 0, y: 50 },
+                animate: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+              }}
+              className="relative w-[75%] sm:w-[65%] lg:w-[95%] h-[85%] sm:h-[90%] lg:h-[100%] z-20 flex items-end"
+            >
               <Image
                 src="/bich_ngoc_portrait_v2.png"
                 alt="Trần Bích Ngọc Portrait"
@@ -295,9 +395,9 @@ export default function About() {
                 priority
                 className="object-contain object-bottom pointer-events-none drop-shadow-[0_15px_30px_rgba(0,0,0,0.15)] hover:scale-102 transition-transform duration-500"
               />
-            </div>
+            </motion.div>
 
-          </div>
+          </motion.div>
 
         </div>
 

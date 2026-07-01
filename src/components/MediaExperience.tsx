@@ -10,6 +10,35 @@ export default function MediaExperience() {
   const [activeTab, setActiveTab] = useState<CategoryFilter>("all");
   const [selectedProject, setSelectedProject] = useState<typeof MEDIA_EXPERIENCE_DATA[number] | null>(null);
 
+  const containerVariants: Variants = {
+    initial: {},
+    animate: {
+      transition: {
+        staggerChildren: 0.08,
+      },
+    },
+  };
+
+  const tabsVariants: Variants = {
+    initial: { opacity: 0, y: 15 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  };
+
+  const cardGridVariants: Variants = {
+    initial: {},
+    animate: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const cardVariants: Variants = {
+    initial: { opacity: 0, y: 20, scale: 0.95 },
+    animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
+    exit: { opacity: 0, scale: 0.92, y: 10, transition: { duration: 0.3 } },
+  };
+
   const tabs = [
     { id: "all", label: "Tất cả" },
     { id: "content", label: "Content Creation" },
@@ -46,9 +75,15 @@ export default function MediaExperience() {
   };
 
   return (
-    <div className="w-full">
+    <motion.div
+      initial="initial"
+      whileInView="animate"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={containerVariants}
+      className="w-full"
+    >
       {/* Category Tabs */}
-      <div className="flex flex-wrap items-center gap-3 mb-10 select-none">
+      <motion.div variants={tabsVariants} className="flex flex-wrap items-center gap-3 mb-10 select-none">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -71,19 +106,21 @@ export default function MediaExperience() {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Grid of Project Cards with Framer Motion layoutId */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <motion.div
+        layout
+        variants={cardGridVariants}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <motion.div
               layout
               key={project.id}
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.35 }}
+              variants={cardVariants}
+              exit="exit"
               onClick={() => setSelectedProject(project)}
               className="bg-white border border-[#E8E8E8] rounded-xl overflow-hidden p-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 hover:border-[#8B1C1C]/30 transition-all duration-300 group cursor-pointer relative"
             >
@@ -238,6 +275,6 @@ export default function MediaExperience() {
           </div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

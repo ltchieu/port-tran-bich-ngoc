@@ -1,11 +1,40 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import { LEADERSHIP_EXPERIENCE_DATA } from "@/constant/portfolio";
 
 export default function LeadershipExperience() {
   const [activeTab, setActiveTab] = useState<"all" | "ambassador" | "representative" | "leadership">("all");
+
+  const containerVariants: Variants = {
+    initial: {},
+    animate: {
+      transition: {
+        staggerChildren: 0.08,
+      },
+    },
+  };
+
+  const tabsVariants: Variants = {
+    initial: { opacity: 0, y: 15 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  };
+
+  const cardGridVariants: Variants = {
+    initial: {},
+    animate: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const cardVariants: Variants = {
+    initial: { opacity: 0, y: 20, scale: 0.95 },
+    animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
+    exit: { opacity: 0, scale: 0.9, y: 10, transition: { duration: 0.3 } },
+  };
 
   const tabs = [
     { id: "all", label: "Tất cả" },
@@ -136,9 +165,15 @@ export default function LeadershipExperience() {
   };
 
   return (
-    <div className="w-full">
+    <motion.div
+      initial="initial"
+      whileInView="animate"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={containerVariants}
+      className="w-full"
+    >
       {/* Category Pills Tabs */}
-      <div className="flex flex-wrap items-center gap-3 mb-10 select-none">
+      <motion.div variants={tabsVariants} className="flex flex-wrap items-center gap-3 mb-10 select-none">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -161,19 +196,21 @@ export default function LeadershipExperience() {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Grid wrapper with Framer Motion AnimatePresence for filter shifts */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <motion.div
+        layout
+        variants={cardGridVariants}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
         <AnimatePresence mode="popLayout">
-          {filteredData.map((activity, index) => (
+          {filteredData.map((activity) => (
             <motion.div
               layout
               key={activity.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.4 }}
+              variants={cardVariants}
+              exit="exit"
               className="bg-white border border-[#E8E8E8] rounded-xl flex flex-col justify-between overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 hover:border-[#8B1C1C]/30 transition-all duration-300 group"
             >
               <div>
@@ -222,6 +259,6 @@ export default function LeadershipExperience() {
           ))}
         </AnimatePresence>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
