@@ -25,10 +25,10 @@ export default function Achievements() {
 
         {/* Section Header */}
         <div className="flex flex-col mb-16 select-none">
-          <h2 className="text-3xl sm:text-4xl font-black text-[#191919] uppercase tracking-tight font-sans">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#8B1C1C] uppercase tracking-tight font-sans">
             ACHIEVEMENTS & AWARDS
           </h2>
-          <div className="w-16 h-1 bg-[#8B1C1C] mt-3 rounded-full" />
+          <div className="w-16 h-1 bg-[#191919] mt-3 rounded-full" />
           <p className="text-[14px] font-medium text-[#696969] mt-4 max-w-2xl leading-relaxed">
             Những giải thưởng, học bổng và danh hiệu tiêu biểu phản ánh nỗ lực không ngừng trong hành trình học tập, nghiên cứu và hoạt động cộng đồng.
           </p>
@@ -181,11 +181,10 @@ function YearAccordion({
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.25, delay: idx * 0.04 }}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 group/item ${
-                      item.featured
-                        ? "bg-[#FFFDF9] border border-[#FFEEAA]/60 hover:border-[#FFEEAA]"
-                        : "bg-[#FAFAFA] border border-transparent hover:border-[#E8E8E8]"
-                    }`}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 group/item ${item.featured
+                      ? "bg-[#FFFDF9] border border-[#FFEEAA]/60 hover:border-[#FFEEAA]"
+                      : "bg-[#FAFAFA] border border-transparent hover:border-[#E8E8E8]"
+                      }`}
                   >
                     <div
                       className="w-7 h-7 rounded-md flex items-center justify-center text-white text-xs flex-shrink-0 group-hover/item:scale-110 transition-transform duration-200"
@@ -193,9 +192,8 @@ function YearAccordion({
                     >
                       <i className={item.icon} />
                     </div>
-                    <span className={`text-[13px] font-semibold leading-snug font-sans ${
-                      item.featured ? "text-[#191919]" : "text-[#696969]"
-                    }`}>
+                    <span className={`text-[13px] font-semibold leading-snug font-sans ${item.featured ? "text-[#191919]" : "text-[#696969]"
+                      }`}>
                       {item.title}
                     </span>
                     {item.featured && (

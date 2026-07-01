@@ -63,7 +63,7 @@ body {
 
 /* Golden text gradient utility */
 .gold-text-gradient {
-  background: linear-gradient(135deg, #FFEEAA 0%, #E2C06A 50%, #FFEEAA 100%);
+  background: linear-gradient(135deg, #FFEAA5 0%, #D4AF37 35%, #FFF6D6 65%, #C59B27 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -25,18 +25,35 @@ export default function Hero() {
       </div>
 
       {/* 2. Absolute Stretched Serif Title (Z-20) - overlaps on top of the picture with custom fonts per character */}
-      <div className="absolute bottom-[-1.5vw] left-20 w-full z-20 select-none pointer-events-none overflow-hidden whitespace-nowrap px-6 lg:px-10">
-        <h1 className="flex items-center justify-start gap-[0.8vw] font-normal text-[10.5vw] sm:text-[11vw] lg:text-[10vw] leading-none gold-text-gradient opacity-95 drop-shadow-xl select-none">
-          <span className="font-serif gold-text-gradient">P</span>
-          <span className="font-vibes normal-case italic text-[12.5vw] sm:text-[13vw] lg:text-[12vw] relative top-[-0.04em] px-[2.5vw] -mx-[2.6vw] gold-text-gradient">O</span>
-          <span className="font-serif gold-text-gradient">R</span>
-          <span className="font-serif gold-text-gradient">T</span>
-          <span className="font-vibes normal-case italic text-[12.5vw] sm:text-[13vw] lg:text-[12vw] relative top-[-0.04em] px-[2vw] -mx-[2.1vw] gold-text-gradient">F</span>
-          <span className="font-serif gold-text-gradient">O</span>
-          <span className="font-serif gold-text-gradient">L</span>
-          <span className="font-serif gold-text-gradient">I</span>
-          <span className="font-serif gold-text-gradient">O</span>
-        </h1>
+      <div className="absolute bottom-[2vw] left-6 lg:left-60 right-6 lg:right-20 z-20 select-none pointer-events-none px-6 lg:px-10 overflow-visible">
+        <div className="relative h-[12vw] sm:h-[13vw] lg:h-[12vw] w-full">
+          {/* P */}
+          <span className="absolute left-0 bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>P</span>
+
+          {/* O */}
+          <span className="absolute left-[7vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>O</span>
+
+          {/* R */}
+          <span className="absolute left-[15vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>R</span>
+
+          {/* T */}
+          <span className="absolute left-[23vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>T</span>
+
+          {/* F */}
+          <span className="absolute left-[31vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>F</span>
+
+          {/* O */}
+          <span className="absolute left-[39vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>O</span>
+
+          {/* L */}
+          <span className="absolute left-[48vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>L</span>
+
+          {/* I */}
+          <span className="absolute left-[54.5vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>I</span>
+
+          {/* O */}
+          <span className="absolute left-[58.5vw] bottom-[1vw] z-10 text-[11vw] sm:text-[11.5vw] lg:text-[11vw] leading-none gold-text-gradient" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>O</span>
+        </div>
       </div>
 
       {/* 3. Full-screen content container (Z-30) */}
@@ -65,10 +82,10 @@ export default function Hero() {
 
         {/* Cursive Welcome Text (slanted, stacked in two lines) */}
         <div className="relative select-none pl-2 mt-auto mb-10 lg:mb-58 pointer-events-auto">
-          <h2 className="font-cursive text-5xl sm:text-7xl lg:text-[85px] text-gold-accent tracking-wide leading-none transform -rotate-3 origin-left drop-shadow-md">
+          <h2 className="font-cursive text-5xl sm:text-7xl lg:text-[85px] text-gold-accent tracking-wide leading-none transform -rotate-3 scale-x-125 lg:scale-x-[1.3] origin-left drop-shadow-md">
             Welcome
           </h2>
-          <h2 className="font-cursive text-4xl sm:text-6xl lg:text-[70px] text-gold-accent tracking-wide leading-none pl-20 sm:pl-28 mt-2 transform -rotate-1 drop-shadow-md">
+          <h2 className="font-cursive text-4xl sm:text-6xl lg:text-[70px] text-gold-accent tracking-wide leading-none pl-20 sm:pl-28 mt-8 transform -rotate-1 drop-shadow-md">
             to my
           </h2>
         </div>

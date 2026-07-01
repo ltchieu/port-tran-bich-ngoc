@@ -21,10 +21,10 @@ export default function Experience() {
 
         {/* Main Section Header */}
         <div className="flex flex-col mb-12 select-none">
-          <h2 className="text-3xl sm:text-4xl font-black text-[#191919] uppercase tracking-tight font-sans">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#8B1C1C] uppercase tracking-tight font-sans">
             EXPERIENCE
           </h2>
-          <div className="w-16 h-1 bg-[#8B1C1C] mt-3 rounded-full" />
+          <div className="w-16 h-1 bg-[#191919] mt-3 rounded-full" />
         </div>
 
         {/* Top Section Switcher Tabs */}
